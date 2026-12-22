@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ profile.name }}, Software Engineer</title>
+    <meta name="description" content="Experience, projects and research, readable by people and AI agents.">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    {% macro links(items) %}
+    <p class="links">{% for link in items %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
+    {% endmacro %}
+    <main>
+      <header>
+        <h1>{{ profile.name }}</h1>
+        <p class="headline">{{ profile.headline }}</p>
+        <p>{{ profile.page_intro }}</p>
+        <p>{{ profile.page_contact }}</p>
+        {{ links(profile.links) }}
+      </header>
+
+      <section class="agent">
+        <h2>Ask your AI assistant about me</h2>
+        <p>Copy this into Claude Code, Codex, ChatGPT or any agent that can open links.</p>
+        <pre id="agent-prompt">{{ agent_prompt }}</pre>
+        <button type="button" id="copy" aria-live="polite">Copy</button>
+      </section>
+
+      {% for kind, heading in sections %}
+      <section>
+        <h2>{{ heading }}</h2>
+        {% for entry in profile.entries if entry.kind == kind %}
+        <article id="{{ entry.id }}">
+          <div class="title">
+            <h3>{{ entry.heading }}</h3>
+            {% if entry.dates %}<span>{{ entry.dates }}</span>{% endif %}
+          </div>
+          <p>{{ entry.summary }}</p>
+          {% set shown = entry.highlights[:entry.page_highlights] %}
+          {% if shown %}
+          <ul>
+            {% for highlight in shown %}
+            <li>{{ highlight }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if shown | length < entry.highlights | length %}
+          <p class="more">{{ entry.highlights | length - shown | length }} more in the <a href="/mcp">full profile</a></p>
+          {% endif %}
+          {% if entry.links %}{{ links(entry.links) }}{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endfor %}
+
+      <section>
+        <h2>Skills</h2>
+        <dl>
+          {% for group, skills in profile.skills.items() %}
+          <div><dt>{{ group }}</dt><dd>{{ skills | join(", ") }}</dd></div>
+          {% endfor %}
+        </dl>
+      </section>
+    </main>
+    <script>
+      const button = document.getElementById("copy");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("agent-prompt").textContent);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Select the text to copy it";
+        }
+        setTimeout(() => (button.textContent = "Copy"), 2500);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+[project]
+name = "travis-mcp"
+version = "0.1.0"
+description = "A read-only MCP server about Travis Forgach"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "jinja2>=3.1.6",
+    "mcp>=2.4.0",
+    "scikit-learn>=1.10.0",
+    "uvicorn>=0.58.0",
+]
+
+[tool.vercel]
+entrypoint = "app.main:app"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/content.py" = ["E501"]  # prose
+"evals/cases.py" = ["E501"]  # prose
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
