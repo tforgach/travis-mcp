@@ -72,27 +72,34 @@ profile = Profile(
             "Flask",
             "REST APIs",
             "OAuth 2.0/PKCE",
+            "pytest",
         ],
         "Generative AI": [
             "LLM tool calling",
             "AI agents",
             "MCP",
             "LangGraph",
+            "LangChain",
+            "RAG",
+            "Amazon Bedrock",
+            "Azure OpenAI",
             "LLM evaluation",
             "Claude Agent SDK",
             "Claude Code",
             "OpenCode",
         ],
-        "DevOps and practices": [
-            "Agile",
-            "Git",
-            "GitLab CI",
-            "Azure DevOps",
-            "AWS (ECS, Lambda, DynamoDB, Route 53)",
+        "Cloud and DevOps": [
+            "AWS (ECS, ECR, Lambda, API Gateway, ALB, S3, DynamoDB, Secrets Manager, CloudWatch, Route 53)",
             "Terraform",
             "Docker",
+            "GitLab CI",
+            "GitHub Actions",
+            "Azure DevOps",
+            "LaunchDarkly",
+            "Git",
+            "Agile",
         ],
-        "Data and ML": ["Snowflake", "pandas", "NumPy", "TensorFlow", "Keras", "ROS"],
+        "Data and ML": ["Snowflake", "pandas", "NumPy", "scikit-learn", "TensorFlow", "Keras", "ROS"],
     },
     entries=[
         Entry(
@@ -133,6 +140,7 @@ profile = Profile(
                 "Agentic workflows",
                 "Forward deployed engineering",
                 "LangGraph",
+                "Azure OpenAI",
                 "CI/CD",
                 "Snowflake",
                 "Agent orchestration",
@@ -209,7 +217,7 @@ profile = Profile(
             highlights=[
                 "Four read-only tools, including one that checks a role's requirements against the profile and says plainly when something isn't listed.",
                 "Built in Python with FastAPI, the MCP SDK and ranked text search in scikit-learn, and hosted on Vercel.",
-                "Tested with an eval suite that asks a fresh agent questions and grades its answers with exact checks and an LLM judge.",
+                "Tested with an eval suite of 12 questions that asks a fresh agent about the profile and grades its answers with exact checks and an LLM judge.",
             ],
             skills=[
                 "MCP",
@@ -233,6 +241,7 @@ profile = Profile(
             highlights=[
                 "Benchmarked at 97% median token savings vs. raw HTML and 81% vs. readable markdown.",
                 "Can return only the passages that match a search, one section, or the full page in parts.",
+                "Releases are published to npm with GitHub Actions.",
             ],
             skills=[
                 "TypeScript",
@@ -240,6 +249,7 @@ profile = Profile(
                 "npm",
                 "pnpm",
                 "GitHub",
+                "GitHub Actions",
                 "AI agents",
             ],
             links=[
@@ -256,6 +266,7 @@ profile = Profile(
             highlights=[
                 "Runs the same task with each tool in isolated Claude Agent SDK sessions, then compares correctness, tokens, turns, time and errors.",
                 "Scores with automated checks and an LLM judge, and reports 95% confidence intervals.",
+                "Showed axi-fetch 0.3.0 scores 35% better than Claude Code's built-in WebFetch on weighted efficiency, with 100% correctness across 14 tasks.",
             ],
             skills=[
                 "TypeScript",
